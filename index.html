@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Tasks | Advanced Task Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Menu</h2>
+                <i id="theme-toggle-btn" class="fas fa-moon theme-btn-icon"
+                    style="cursor: pointer; font-size: 18px; color: var(--text-muted);"></i>
+            </div>
+
+            <div class="welcome-msg">
+                Welcome <strong>Praveena</strong>
+            </div>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search tasks...">
+            </div>
+
+            <div class="sidebar-section">
+                <h3>TASKS</h3>
+                <ul class="nav-list">
+                    <li data-view="upcoming"><i class="fas fa-angle-double-right"></i> Upcoming <span class="badge"
+                            id="upcoming-count">0</span></li>
+                    <li class="active" data-view="today"><i class="fas fa-list-ul"></i> Today <span class="badge"
+                            id="today-count-badge">0</span></li>
+                    <li data-view="calendar"><i class="fas fa-calendar-alt"></i> Calendar</li>
+                    <li data-view="sticky"><i class="fas fa-sticky-note"></i> Sticky Wall</li>
+                    <li data-view="completed"><i class="fas fa-check-double"></i> Completed <span class="badge"
+                            id="completed-count">0</span></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>LISTS</h3>
+                <ul class="nav-list" id="category-list">
+                    <li data-list="Personal"><span class="color-dot personal"></span> Personal <span class="badge"
+                            id="personal-count">0</span></li>
+                    <li data-list="Work"><span class="color-dot work"></span> Work <span class="badge"
+                            id="work-count">0</span></li>
+                    <li data-list="List 1"><span class="color-dot list1"></span> List 1 <span class="badge"
+                            id="list1-count">0</span></li>
+                    <li class="add-new" id="add-list-btn"><i class="fas fa-plus"></i> Add New List</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>TAGS</h3>
+                <div class="tags-container" id="tags-container">
+                    <span class="tag">Work</span>
+                    <span class="tag">Urgent</span>
+                    <span class="tag-add" id="add-tag-btn"><i class="fas fa-plus"></i> Add Tag</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="footer-item" id="theme-toggle"><i class="fas fa-moon"></i> Dark Mode</div>
+                <div class="footer-item" id="export-tasks"><i class="fas fa-file-export"></i> Export Tasks</div>
+                <div class="footer-item"><i class="fas fa-sliders-h"></i> Settings</div>
+                <div class="footer-item"><i class="fas fa-sign-out-alt"></i> Sign out</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="view-title">Today <span class="large-badge" id="today-count-large">5</span></h1>
+            </header>
+
+            <div class="add-task-bar" id="open-add-task">
+                <i class="fas fa-plus"></i> Add New Task
+            </div>
+
+            <div class="task-list" id="task-list">
+                <!-- Task items will be injected here -->
+            </div>
+        </main>
+
+        <!-- Details Panel -->
+        <aside class="details-panel" id="details-panel">
+            <div class="details-header">
+                <h3>Task:</h3>
+            </div>
+
+            <div class="details-body">
+                <div class="input-with-voice">
+                    <input type="text" id="detail-title" class="detail-input title" placeholder="Task Title">
+                    <i class="fas fa-microphone voice-btn" id="voice-title" title="Speak Title"></i>
+                </div>
+
+                <div class="input-with-voice">
+                    <textarea id="detail-desc" class="detail-input desc" placeholder="Description"></textarea>
+                    <i class="fas fa-microphone voice-btn" id="voice-desc" title="Speak Description"></i>
+                </div>
+
+                <div class="detail-row">
+                    <label>List</label>
+                    <select id="detail-list" class="detail-select">
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="List 1">List 1</option>
+                    </select>
+                </div>
+
+                <div class="detail-row">
+                    <label>Due date</label>
+                    <input type="date" id="detail-date" class="detail-date">
+                </div>
+
+                <div class="detail-row">
+                    <label>Tags</label>
+                    <div class="detail-tags" id="detail-tags-list">
+                        <!-- Tags assigned to task -->
+                    </div>
+                    <span class="tag-add" onclick="app.addTaskTag()"><i class="fas fa-plus"></i> Add Tag</span>
+                </div>
+
+                <div class="subtasks-section">
+                    <h3>Subtasks:</h3>
+                    <div class="add-subtask" id="add-subtask">
+                        <i class="fas fa-plus"></i> Add New Subtask
+                    </div>
+                    <div class="subtask-list" id="subtask-list">
+                        <!-- Subtasks injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-footer">
+                <button class="btn-delete" id="delete-task">Delete Task</button>
+                <button class="btn-save" id="save-task">Save changes</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Add Task Modal (Optional or inline) -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
