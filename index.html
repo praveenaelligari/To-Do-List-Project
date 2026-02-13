@@ -12,8 +12,18 @@
 
 <body>
     <div class="app-container">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button id="menu-toggle" class="menu-toggle-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="mobile-logo">Pro Tasks</div>
+            <i id="theme-toggle-btn-mobile" class="fas fa-moon theme-btn-icon"></i>
+        </header>
+
         <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
+            <button class="sidebar-close" id="sidebar-close">&times;</button>
             <div class="sidebar-header">
                 <h2>Menu</h2>
                 <i id="theme-toggle-btn" class="fas fa-moon theme-btn-icon"
@@ -91,6 +101,7 @@
         <!-- Details Panel -->
         <aside class="details-panel" id="details-panel">
             <div class="details-header">
+                <button class="back-btn" id="close-details"><i class="fas fa-arrow-left"></i></button>
                 <h3>Task:</h3>
             </div>
 

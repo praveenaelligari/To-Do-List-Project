@@ -38,6 +38,7 @@ class TodoApp {
     updateThemeIcons(isDark) {
         const footerToggle = document.getElementById('theme-toggle');
         const headerToggle = document.getElementById('theme-toggle-btn');
+        const mobileToggle = document.getElementById('theme-toggle-btn-mobile');
         const icon = isDark ? 'fa-sun' : 'fa-moon';
         const text = isDark ? 'Light Mode' : 'Dark Mode';
 
@@ -45,6 +46,10 @@ class TodoApp {
         if (headerToggle) {
             headerToggle.className = `fas ${icon} theme-btn-icon`;
             headerToggle.style.color = isDark ? '#facc15' : 'var(--text-muted)';
+        }
+        if (mobileToggle) {
+            mobileToggle.className = `fas ${icon} theme-btn-icon`;
+            mobileToggle.style.color = isDark ? '#facc15' : 'var(--text-muted)';
         }
     }
 
@@ -187,6 +192,9 @@ class TodoApp {
         const listSelect = document.getElementById('detail-list');
         listSelect.innerHTML = this.lists.map(l => `<option value="${l}">${l}</option>`).join('');
         listSelect.value = task.list;
+
+        const details = document.getElementById('details-panel');
+        if (details) details.classList.add('active');
 
         document.getElementById('detail-date').value = task.date;
         this.renderTaskTags(task);
@@ -369,13 +377,26 @@ class TodoApp {
         // Theme and Export buttons
         document.getElementById('theme-toggle').onclick = () => this.toggleTheme();
         document.getElementById('theme-toggle-btn').onclick = () => this.toggleTheme();
+        if (document.getElementById('theme-toggle-btn-mobile')) {
+            document.getElementById('theme-toggle-btn-mobile').onclick = () => this.toggleTheme();
+        }
         document.getElementById('export-tasks').onclick = () => this.exportTasks();
+
+        // Responsive Toggles
+        const sidebar = document.getElementById('sidebar');
+        const details = document.getElementById('details-panel');
+
+        document.getElementById('menu-toggle').onclick = () => sidebar.classList.add('active');
+        document.getElementById('sidebar-close').onclick = () => sidebar.classList.remove('active');
+        document.getElementById('close-details').onclick = () => details.classList.remove('active');
 
         document.querySelectorAll('.nav-list li[data-view]').forEach(li => {
             li.onclick = () => {
                 this.currentView = li.dataset.view;
                 this.updateActiveNav(li);
                 this.renderTasks();
+                const sidebar = document.getElementById('sidebar');
+                if (window.innerWidth <= 768) sidebar.classList.remove('active');
             };
         });
 
